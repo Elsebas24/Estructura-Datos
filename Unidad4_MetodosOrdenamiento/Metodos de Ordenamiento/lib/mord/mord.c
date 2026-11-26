@@ -306,6 +306,83 @@ void radix(int *a, int n, volatile int *avance)
 }
 
 
+/* =================== RADIX PARA LA BUSQUEDA (codigo del profe) ===================
+   Version sin barra de progreso. Solo acepta numeros NO negativos. */
+
+int obtenerMaximo(int arr[], int n) {
+    int max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}
+
+// Counting Sort estable según el dígito representado por exp (1, 10, 100...)
+void countingSortPorDigito(int arr[], int n, int exp) {
+    int *salida = (int *)malloc(n * sizeof(int));
+    int conteo[10] = {0};
+
+    // Contar ocurrencias de cada dígito en la posición actual
+    for (int i = 0; i < n; i++) {
+        int digito = (arr[i] / exp) % 10;
+        conteo[digito]++;
+    }
+
+    // Convertir conteo[i] para que contenga la posición real en salida[]
+    for (int i = 1; i < 10; i++) {
+        conteo[i] += conteo[i - 1];
+    }
+
+    // Construir el arreglo de salida (de derecha a izquierda para mantener estabilidad)
+    for (int i = n - 1; i >= 0; i--) {
+        int digito = (arr[i] / exp) % 10;
+        salida[conteo[digito] - 1] = arr[i];
+        conteo[digito]--;
+    }
+
+    // Copiar el arreglo ordenado de vuelta a arr[]
+    for (int i = 0; i < n; i++) {
+        arr[i] = salida[i];
+    }
+
+    free(salida);
+}
+
+// Función principal Radix Sort (ordena arr en su lugar y regresa el mismo arr)
+int* radix_sort(int arr[], int n) {
+    if (n <= 1 || arr == NULL) {
+        return arr;
+    }
+
+    // Encontrar el número máximo para saber la cantidad de dígitos
+    int max = obtenerMaximo(arr, n);
+
+    // Aplicar counting sort para cada dígito (unidades, decenas, centenas...)
+    for (int exp = 1; max / exp > 0; exp *= 10) {
+        countingSortPorDigito(arr, n, exp);
+    }
+
+    return arr;
+}
+
+/* Regresa una COPIA ordenada del arreglo; el original no se toca.
+   Quien la recibe (binaria) debe hacerle free(). */
+int *radix_busqueda(int *arr, int n) {
+    if (arr == NULL || n <= 0) {
+        return NULL;
+    }
+
+    int *copia = copiar_datos(arr, n);
+    if (copia == NULL) {
+        return NULL;
+    }
+
+    return radix_sort(copia, n);
+}
+
+
 /* =================== ORDENAMIENTO SIMULTANEO (HILOS) =================== */
 
 /* Informacion que recibe cada hilo */

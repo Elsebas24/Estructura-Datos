@@ -33,6 +33,14 @@ void shellsort(int *a, int n, volatile int *avance);
 void radix(int *a, int n, volatile int *avance);
 
 
+/* ---------- Radix para la busqueda binaria (codigo del profe) ---------- */
+
+int  obtenerMaximo(int arr[], int n);
+void countingSortPorDigito(int arr[], int n, int exp);
+int *radix_sort(int arr[], int n);         /* ordena arr en su lugar */
+int *radix_busqueda(int *arr, int n);      /* regresa una COPIA ordenada (hacerle free) */
+
+
 
 /* ---------- Los 6 metodos al mismo tiempo (hilos) ---------- */
 

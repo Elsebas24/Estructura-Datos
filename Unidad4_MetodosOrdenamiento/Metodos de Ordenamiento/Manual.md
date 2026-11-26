@@ -2,6 +2,8 @@
 
 **Creado por alumnos de la materia de Estructura de Datos — Universidad de Montemorelos**
 
+> La parte de búsqueda está explicada en [Busqueda.md](Busqueda.md).
+
 Librería en C que ordena una colección de enteros con **6 métodos**, y que además puede
 correrlos **todos al mismo tiempo** (un hilo por método) mostrando una barra de progreso
 para cada uno.

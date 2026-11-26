@@ -1,6 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "simdata.h"
+
+
+/* Atajo para la busqueda: n enteros aleatorios entre 0 y 1000.
+   (No negativos, porque radix_sort no acepta negativos) */
+int *simdata(int n)
+{
+        srand(time(NULL));
+        return generar_datos(n, 0, 1000);
+}
 
 
 /* Crea un arreglo dinamico con n enteros aleatorios entre minimo y maximo */
