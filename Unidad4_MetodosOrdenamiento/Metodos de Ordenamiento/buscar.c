@@ -1,6 +1,8 @@
 /*
    buscar.c - Programa de Metodos de Busqueda
-   Busqueda Secuencial, Binaria (ordenando con Radix) y Arbol Binario.
+   Busqueda Secuencial, Bidireccional, Binaria (ordenando con Radix)
+   y Arbol Binario, corriendo al mismo tiempo en hilos y midiendo
+   el tiempo de cada metodo.
 
    Compilar:
         gcc buscar.c lib/searchlib/search.c lib/simdata/simdata.c lib/mord/mord.c -o buscar -lpthread
@@ -28,14 +30,9 @@ int main(){
     int* arr = simdata(n);
     int clave = 170;
 
-    printf("--- Busqueda secuencial ---\n");
-    secuencial(arr, n, clave);
-
-    printf("\n--- Busqueda binaria ---\n");
-    binaria(arr, n, clave);
-
-    printf("\n--- Arbol binario ---\n");
-    arbol_binario(arr, n, clave);
+    // Los 4 metodos buscan al mismo tiempo, cada uno en su hilo,
+    // y se mide cuanto tarda cada uno
+    buscar_simultaneo(arr, n, clave);
 
     free(arr);
     return 0;
